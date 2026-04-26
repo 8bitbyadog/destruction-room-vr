@@ -1,0 +1,75 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+
+# Godot-specific
+*.translation
+*.import
+*.md5
+
+# Mono-specific ignores (if using C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System/tool-specific ignores
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Build results
+*.apk
+*.aab
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Android build files
+android/build/
+android/.gradle/
+android/gradle/
+android/gradlew
+android/gradlew.bat
+.gradle/
+
+# Export templates
+export_presets.cfg.bak
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE specific
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Debug keystore (keep your actual keystore secure!)
+*.keystore
+!debug.keystore
+
+# Logs
+*.log
+logs/
+
+# Audio/Video working files (keep final exports)
+*.aup
+*.aup3
+*.flp
+*.blend1
+*.blend2
+
+# Keep these folders but ignore contents
+audio/.gitkeep
+models/.gitkeep
+particles/.gitkeep

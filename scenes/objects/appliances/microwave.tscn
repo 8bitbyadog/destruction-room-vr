@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://metal_microwave"]
+
+[ext_resource type="Script" path="res://scripts/breakable_object.gd" id="1"]
+
+[node name="Microwave" type="RigidBody3D"]
+script = ExtResource("1")
+material_type = 0  # MaterialType.Type.METAL
+mass = 15.0
+physics_material_override = SubResource("PhysicsMaterial_metal")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_body")
+material_override = SubResource("StandardMaterial3D_metal")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.21)
+mesh = SubResource("BoxMesh_door")
+material_override = SubResource("StandardMaterial3D_glass_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_microwave")
+
+[sub_resource id="PhysicsMaterial_metal" type="PhysicsMaterial"]
+bounce = 0.3
+friction = 0.6
+
+[sub_resource id="BoxMesh_body" type="BoxMesh"]
+size = Vector3(0.5, 0.3, 0.4)
+
+[sub_resource id="StandardMaterial3D_metal" type="StandardMaterial3D"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+roughness = 0.4
+metallic = 0.8
+
+[sub_resource id="BoxMesh_door" type="BoxMesh"]
+size = Vector3(0.45, 0.25, 0.02)
+
+[sub_resource id="StandardMaterial3D_glass_door" type="StandardMaterial3D"]
+albedo_color = Color(0.3, 0.3, 0.3, 0.5)
+transparency = 1
+roughness = 0.2
+metallic = 0.1
+
+[sub_resource id="BoxShape3D_microwave" type="BoxShape3D"]
+size = Vector3(0.5, 0.3, 0.4)

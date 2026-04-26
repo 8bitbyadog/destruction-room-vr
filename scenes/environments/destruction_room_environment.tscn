@@ -1,0 +1,261 @@
+[gd_scene load_steps=2 format=3 uid="uid://destruction_room_env"]
+
+[ext_resource type="Script" path="res://scripts/environment_manager.gd" id="1"]
+
+[node name="DestructionRoomEnvironment" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="DestructionBayLights" type="Node3D" parent="Lighting"]
+
+[node name="SpotLight1" type="SpotLight3D" parent="Lighting/DestructionBayLights"]
+transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, -3, 4, 0)
+light_energy = 1.5
+light_color = Color(1, 0.95, 0.9, 1)
+spot_range = 12.0
+spot_angle = 45.0
+
+[node name="SpotLight2" type="SpotLight3D" parent="Lighting/DestructionBayLights"]
+transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 3, 4, 0)
+light_energy = 1.5
+light_color = Color(1, 0.95, 0.9, 1)
+spot_range = 12.0
+spot_angle = 45.0
+
+[node name="AmbientStringLights" type="Node3D" parent="Lighting"]
+
+[node name="OmniLight1" type="OmniLight3D" parent="Lighting/AmbientStringLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.5, -5)
+light_energy = 0.6
+light_color = Color(1, 0.85, 0.6, 1)
+omni_range = 3.0
+
+[node name="OmniLight2" type="OmniLight3D" parent="Lighting/AmbientStringLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -5)
+light_energy = 0.6
+light_color = Color(1, 0.85, 0.6, 1)
+omni_range = 3.0
+
+[node name="OmniLight3" type="OmniLight3D" parent="Lighting/AmbientStringLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.5, -5)
+light_energy = 0.6
+light_color = Color(1, 0.85, 0.6, 1)
+omni_range = 3.0
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="BackWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/BackWall"]
+mesh = SubResource("BoxMesh_back_wall")
+material_override = SubResource("StandardMaterial3D_brick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/BackWall"]
+shape = SubResource("BoxShape3D_back_wall")
+
+[node name="LeftWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/LeftWall"]
+mesh = SubResource("BoxMesh_side_wall")
+material_override = SubResource("StandardMaterial3D_brick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/LeftWall"]
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="RightWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/RightWall"]
+mesh = SubResource("BoxMesh_side_wall")
+material_override = SubResource("StandardMaterial3D_brick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/RightWall"]
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("StandardMaterial3D_concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Ceiling" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+
+[node name="SteelBeam1" type="MeshInstance3D" parent="Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+mesh = SubResource("BoxMesh_beam")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="SteelBeam2" type="MeshInstance3D" parent="Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_beam")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="SteelBeam3" type="MeshInstance3D" parent="Ceiling"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+mesh = SubResource("BoxMesh_beam")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="AxThrowingLanes" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Lane1" type="Node3D" parent="AxThrowingLanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="TargetBoard" type="StaticBody3D" parent="AxThrowingLanes/Lane1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AxThrowingLanes/Lane1/TargetBoard"]
+mesh = SubResource("CylinderMesh_target")
+material_override = SubResource("StandardMaterial3D_wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AxThrowingLanes/Lane1/TargetBoard"]
+shape = SubResource("CylinderShape3D_target")
+
+[node name="Bullseye" type="MeshInstance3D" parent="AxThrowingLanes/Lane1/TargetBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11)
+mesh = SubResource("CylinderMesh_bullseye")
+material_override = SubResource("StandardMaterial3D_bullseye")
+
+[node name="ThrowingLine" type="CSGBox3D" parent="AxThrowingLanes/Lane1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 1.5)
+size = Vector3(1.5, 0.02, 0.1)
+material = SubResource("StandardMaterial3D_line")
+
+[node name="Lane2" type="Node3D" parent="AxThrowingLanes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="TargetBoard" type="StaticBody3D" parent="AxThrowingLanes/Lane2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AxThrowingLanes/Lane2/TargetBoard"]
+mesh = SubResource("CylinderMesh_target")
+material_override = SubResource("StandardMaterial3D_wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AxThrowingLanes/Lane2/TargetBoard"]
+shape = SubResource("CylinderShape3D_target")
+
+[node name="Bullseye" type="MeshInstance3D" parent="AxThrowingLanes/Lane2/TargetBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11)
+mesh = SubResource("CylinderMesh_bullseye")
+material_override = SubResource("StandardMaterial3D_bullseye")
+
+[node name="ThrowingLine" type="CSGBox3D" parent="AxThrowingLanes/Lane2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 1.5)
+size = Vector3(1.5, 0.02, 0.1)
+material = SubResource("StandardMaterial3D_line")
+
+[node name="SafetyBarriers" type="Node3D" parent="."]
+
+[node name="Barrier1" type="StaticBody3D" parent="SafetyBarriers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SafetyBarriers/Barrier1"]
+mesh = SubResource("BoxMesh_barrier")
+material_override = SubResource("StandardMaterial3D_chainlink")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafetyBarriers/Barrier1"]
+shape = SubResource("BoxShape3D_barrier")
+
+[node name="DestructionZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DestructionZone"]
+shape = SubResource("BoxShape3D_zone")
+
+[node name="AudioPlayers" type="Node3D" parent="."]
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer3D" parent="AudioPlayers"]
+autoplay = true
+max_distance = 50.0
+
+[sub_resource id="BoxMesh_back_wall" type="BoxMesh"]
+size = Vector3(12, 4, 0.3)
+
+[sub_resource id="StandardMaterial3D_brick" type="StandardMaterial3D"]
+albedo_color = Color(0.4, 0.3, 0.25, 1)
+roughness = 0.9
+metallic = 0.0
+
+[sub_resource id="BoxShape3D_back_wall" type="BoxShape3D"]
+size = Vector3(12, 4, 0.3)
+
+[sub_resource id="BoxMesh_side_wall" type="BoxMesh"]
+size = Vector3(0.3, 4, 12)
+
+[sub_resource id="BoxShape3D_side_wall" type="BoxShape3D"]
+size = Vector3(0.3, 4, 12)
+
+[sub_resource id="BoxMesh_floor" type="BoxMesh"]
+size = Vector3(12, 0.2, 12)
+
+[sub_resource id="StandardMaterial3D_concrete" type="StandardMaterial3D"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+roughness = 0.8
+metallic = 0.0
+
+[sub_resource id="BoxShape3D_floor" type="BoxShape3D"]
+size = Vector3(12, 0.2, 12)
+
+[sub_resource id="BoxMesh_beam" type="BoxMesh"]
+size = Vector3(0.3, 0.3, 12)
+
+[sub_resource id="StandardMaterial3D_steel" type="StandardMaterial3D"]
+albedo_color = Color(0.3, 0.3, 0.35, 1)
+roughness = 0.4
+metallic = 0.8
+
+[sub_resource id="CylinderMesh_target" type="CylinderMesh"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.2
+radial_segments = 32
+
+[sub_resource id="StandardMaterial3D_wood" type="StandardMaterial3D"]
+albedo_color = Color(0.6, 0.4, 0.2, 1)
+roughness = 0.9
+metallic = 0.0
+
+[sub_resource id="CylinderShape3D_target" type="CylinderShape3D"]
+radius = 0.5
+height = 0.2
+
+[sub_resource id="CylinderMesh_bullseye" type="CylinderMesh"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.05
+radial_segments = 16
+
+[sub_resource id="StandardMaterial3D_bullseye" type="StandardMaterial3D"]
+albedo_color = Color(0.8, 0.1, 0.1, 1)
+roughness = 0.7
+
+[sub_resource id="StandardMaterial3D_line" type="StandardMaterial3D"]
+albedo_color = Color(1, 1, 0, 1)
+roughness = 0.8
+
+[sub_resource id="BoxMesh_barrier" type="BoxMesh"]
+size = Vector3(8, 2, 0.1)
+
+[sub_resource id="StandardMaterial3D_chainlink" type="StandardMaterial3D"]
+albedo_color = Color(0.4, 0.4, 0.4, 0.7)
+transparency = 1
+roughness = 0.6
+metallic = 0.5
+
+[sub_resource id="BoxShape3D_barrier" type="BoxShape3D"]
+size = Vector3(8, 2, 0.1)
+
+[sub_resource id="BoxShape3D_zone" type="BoxShape3D"]
+size = Vector3(10, 3, 8)

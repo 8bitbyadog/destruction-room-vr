@@ -1,0 +1,206 @@
+[gd_scene load_steps=2 format=3 uid="uid://lobby_environment"]
+
+[ext_resource type="Script" path="res://scripts/lobby_manager.gd" id="1"]
+
+[node name="LobbyEnvironment" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 8, 0)
+light_energy = 0.6
+light_color = Color(1, 0.95, 0.85, 1)
+shadow_enabled = true
+
+[node name="StringLights" type="Node3D" parent="Lighting"]
+
+[node name="OmniLight1" type="OmniLight3D" parent="Lighting/StringLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -2)
+light_energy = 0.8
+light_color = Color(1, 0.85, 0.6, 1)
+omni_range = 4.0
+
+[node name="OmniLight2" type="OmniLight3D" parent="Lighting/StringLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -2)
+light_energy = 0.8
+light_color = Color(1, 0.85, 0.6, 1)
+omni_range = 4.0
+
+[node name="OmniLight3" type="OmniLight3D" parent="Lighting/StringLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -2)
+light_energy = 0.8
+light_color = Color(1, 0.85, 0.6, 1)
+omni_range = 4.0
+
+[node name="NeonSign" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3.8)
+light_energy = 1.2
+light_color = Color(1, 0.2, 0.3, 1)
+omni_range = 3.0
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="BackWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -4)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/BackWall"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("StandardMaterial3D_exposed_brick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/BackWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="LeftWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/LeftWall"]
+mesh = SubResource("BoxMesh_side_wall")
+material_override = SubResource("StandardMaterial3D_exposed_brick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/LeftWall"]
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="RightWall" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/RightWall"]
+mesh = SubResource("BoxMesh_side_wall")
+material_override = SubResource("StandardMaterial3D_exposed_brick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/RightWall"]
+shape = SubResource("BoxShape3D_side_wall")
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("StandardMaterial3D_wood_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="ReceptionDesk" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/ReceptionDesk"]
+mesh = SubResource("BoxMesh_desk")
+material_override = SubResource("StandardMaterial3D_dark_wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/ReceptionDesk"]
+shape = SubResource("BoxShape3D_desk")
+
+[node name="Sofa1" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.4, 1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/Sofa1"]
+mesh = SubResource("BoxMesh_sofa")
+material_override = SubResource("StandardMaterial3D_leather")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Sofa1"]
+shape = SubResource("BoxShape3D_sofa")
+
+[node name="Sofa2" type="StaticBody3D" parent="Furniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.4, 1.5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/Sofa2"]
+mesh = SubResource("BoxMesh_sofa")
+material_override = SubResource("StandardMaterial3D_leather")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/Sofa2"]
+shape = SubResource("BoxShape3D_sofa")
+
+[node name="Decorations" type="Node3D" parent="."]
+
+[node name="NeonSignMesh" type="MeshInstance3D" parent="Decorations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3.9)
+mesh = SubResource("BoxMesh_sign")
+material_override = SubResource("StandardMaterial3D_neon")
+
+[node name="PlantPot1" type="MeshInstance3D" parent="Decorations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.3, -3)
+mesh = SubResource("CylinderMesh_pot")
+material_override = SubResource("StandardMaterial3D_terracotta")
+
+[node name="PlantPot2" type="MeshInstance3D" parent="Decorations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.3, -3)
+mesh = SubResource("CylinderMesh_pot")
+material_override = SubResource("StandardMaterial3D_terracotta")
+
+[node name="AudioPlayers" type="Node3D" parent="."]
+
+[node name="LobbyMusicPlayer" type="AudioStreamPlayer3D" parent="AudioPlayers"]
+autoplay = true
+max_distance = 30.0
+volume_db = -10.0
+
+[sub_resource id="BoxMesh_wall" type="BoxMesh"]
+size = Vector3(8, 4, 0.3)
+
+[sub_resource id="StandardMaterial3D_exposed_brick" type="StandardMaterial3D"]
+albedo_color = Color(0.5, 0.35, 0.3, 1)
+roughness = 0.95
+metallic = 0.0
+
+[sub_resource id="BoxShape3D_wall" type="BoxShape3D"]
+size = Vector3(8, 4, 0.3)
+
+[sub_resource id="BoxMesh_side_wall" type="BoxMesh"]
+size = Vector3(0.3, 4, 8)
+
+[sub_resource id="BoxShape3D_side_wall" type="BoxShape3D"]
+size = Vector3(0.3, 4, 8)
+
+[sub_resource id="BoxMesh_floor" type="BoxMesh"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource id="StandardMaterial3D_wood_floor" type="StandardMaterial3D"]
+albedo_color = Color(0.4, 0.25, 0.15, 1)
+roughness = 0.7
+metallic = 0.0
+
+[sub_resource id="BoxShape3D_floor" type="BoxShape3D"]
+size = Vector3(8, 0.2, 8)
+
+[sub_resource id="BoxMesh_desk" type="BoxMesh"]
+size = Vector3(2, 1, 0.8)
+
+[sub_resource id="StandardMaterial3D_dark_wood" type="StandardMaterial3D"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+roughness = 0.6
+metallic = 0.0
+
+[sub_resource id="BoxShape3D_desk" type="BoxShape3D"]
+size = Vector3(2, 1, 0.8)
+
+[sub_resource id="BoxMesh_sofa" type="BoxMesh"]
+size = Vector3(1.5, 0.8, 0.8)
+
+[sub_resource id="StandardMaterial3D_leather" type="StandardMaterial3D"]
+albedo_color = Color(0.3, 0.2, 0.15, 1)
+roughness = 0.5
+metallic = 0.1
+
+[sub_resource id="BoxShape3D_sofa" type="BoxShape3D"]
+size = Vector3(1.5, 0.8, 0.8)
+
+[sub_resource id="BoxMesh_sign" type="BoxMesh"]
+size = Vector3(2, 0.5, 0.1)
+
+[sub_resource id="StandardMaterial3D_neon" type="StandardMaterial3D"]
+albedo_color = Color(1, 0.2, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.2, 0.3, 1)
+emission_energy_multiplier = 2.0
+roughness = 0.3
+
+[sub_resource id="CylinderMesh_pot" type="CylinderMesh"]
+top_radius = 0.3
+bottom_radius = 0.25
+height = 0.6
+
+[sub_resource id="StandardMaterial3D_terracotta" type="StandardMaterial3D"]
+albedo_color = Color(0.7, 0.4, 0.3, 1)
+roughness = 0.9

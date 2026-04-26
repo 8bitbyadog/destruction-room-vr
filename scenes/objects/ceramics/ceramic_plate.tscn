@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://ceramic_plate"]
+
+[ext_resource type="Script" path="res://scripts/breakable_object.gd" id="1"]
+
+[node name="CeramicPlate" type="RigidBody3D"]
+script = ExtResource("1")
+material_type = 2  # MaterialType.Type.CERAMIC
+mass = 0.3
+physics_material_override = SubResource("PhysicsMaterial_ceramic")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_plate")
+material_override = SubResource("StandardMaterial3D_ceramic")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_plate")
+
+[sub_resource id="PhysicsMaterial_ceramic" type="PhysicsMaterial"]
+bounce = 0.05
+friction = 0.8
+
+[sub_resource id="CylinderMesh_plate" type="CylinderMesh"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.02
+radial_segments = 32
+
+[sub_resource id="StandardMaterial3D_ceramic" type="StandardMaterial3D"]
+albedo_color = Color(0.95, 0.95, 0.9, 1)
+roughness = 0.3
+metallic = 0.0
+
+[sub_resource id="CylinderShape3D_plate" type="CylinderShape3D"]
+radius = 0.15
+height = 0.02

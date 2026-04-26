@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://plate_scene"]
+
+[ext_resource type="Script" path="res://scripts/breakable_object.gd" id="1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.02
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+radius = 0.12
+height = 0.02
+
+[node name="Plate" type="RigidBody3D"]
+mass = 0.3
+script = ExtResource("1")
+health = 25.0
+break_threshold = 15.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_1")
