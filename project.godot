@@ -31,6 +31,11 @@ openxr/enabled=true
 openxr/startup_alert=false
 shaders/enabled=true
 
+[autoload]
+
+AudioManager="*res://scripts/audio/audio_manager.gd"
+ScoreManager="*res://scripts/score_manager.gd"
+
 [physics]
 
 3d/physics_engine="JoltPhysics3D"

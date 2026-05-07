@@ -9,17 +9,13 @@ func _ready() -> void:
 
 func initialize_xr() -> void:
 	xr_interface = XRServer.find_interface("OpenXR")
-	if xr_interface and xr_interface.is_initialized():
-		print("OpenXR interface found and initialized")
-		
-		# Get the viewport and enable XR
-		var viewport: Viewport = get_viewport()
-		viewport.use_xr = true
+	if xr_interface and xr_interface.initialize():
+		print("OpenXR initialized successfully")
+		get_viewport().use_xr = true
 		xr_is_active = true
-		
-		print("XR mode enabled successfully")
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	else:
-		print("OpenXR not available - running in desktop mode")
+		push_warning("OpenXR not available - running in desktop mode")
 		xr_is_active = false
 
 func _process(_delta: float) -> void:

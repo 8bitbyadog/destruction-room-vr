@@ -38,14 +38,15 @@ func initialize_audio_pool():
 		player.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
 		add_child(player)
 		audio_player_pool.append(player)
+		# Connect finished signal once per player at pool creation time
+		player.finished.connect(_on_sound_finished)
 
 func get_available_player() -> AudioStreamPlayer3D:
 	"""Get an available audio player from the pool"""
 	for player in audio_player_pool:
 		if not player.playing:
 			return player
-	
-	# If all busy, return the first one (will interrupt)
+	# All busy — find the one that started playing longest ago (first in pool)
 	return audio_player_pool[0]
 
 func load_audio_libraries():
@@ -109,6 +110,8 @@ func load_sound_variations(base_path: String, count: int) -> Array[AudioStream]:
 
 func play_impact_sound(material1: MaterialType.Type, material2: MaterialType.Type, velocity: float, position: Vector3):
 	"""Play impact sound based on materials and velocity"""
+	# Recount playing sounds before checking limit
+	active_sounds = audio_player_pool.filter(func(p): return p.playing).size()
 	if active_sounds >= max_simultaneous_sounds:
 		return
 	
@@ -178,20 +181,15 @@ func play_sound_3d(sound: AudioStream, position: Vector3, volume: float):
 	player.stream = sound
 	player.global_position = position
 	player.volume_db = linear_to_db(volume * master_volume)
-	
-	# Add slight pitch variation for realism
 	player.pitch_scale = randf_range(0.95, 1.05)
-	
 	player.play()
-	active_sounds += 1
-	
-	# Track when sound finishes
-	if not player.finished.is_connected(_on_sound_finished):
-		player.finished.connect(_on_sound_finished)
 
 func _on_sound_finished():
-	"""Called when any sound finishes playing"""
-	active_sounds = max(0, active_sounds - 1)
+	# active_sounds is now derived directly to stay accurate
+	active_sounds = 0
+	for player in audio_player_pool:
+		if player.playing:
+			active_sounds += 1
 
 func velocity_to_volume(velocity: float) -> float:
 	"""Convert impact velocity to volume (0.0 - 1.0)"""
